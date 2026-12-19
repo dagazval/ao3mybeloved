@@ -5,6 +5,8 @@ title = 'AO3 My Beloved'
 # Keeps URLs cleanly mapped to directories (e.g., /chapters/ gets /chapters/index.html)
 uglyURLs = false
 
+disableKinds = ["taxonomy", "term"]
+
 [params]
   description = "AO3 is dead.  Long live AO3."
 

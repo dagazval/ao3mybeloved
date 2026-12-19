@@ -1,46 +1,17 @@
-# Astro Starter Kit: Basics
+<div align="center">
+<img width=500 height=500 alt="PCBanner" src="https://github.com/dagazval/ao3mybeloved/blob/main/ao3-hugo/static/img/devon_transparent.png" />
+</div>
 
-```sh
-npm create astro@latest -- --template basics
-```
+# AO3 My Beloved
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+A lightweight, zero-database static reading log and chapter archive live at [ao3mybeloved.nomikkh.net](https://ao3mybeloved.nomikkh.net). Built to port a custom Anchor CMS theme into an isolated, maintenance-free subdomain, the entire site was conceived, rebuilt, and deployed in **under 24 hours**.
 
-## 🚀 Project Structure
+## Why Astro → Hugo?
+This project originally started as an **Astro** prototype[cite: 2]. While Astro worked well locally, deploying it to traditional shared Apache hosting (cPanel) introduced trailing-slash routing bugs, 403/404 directory resolution issues, and Vite cache collisions. 
 
-Inside of your Astro project, you'll see the following folders and files:
+Rather than fighting the toolchain, I scrapped the Astro build and rebuilt the site in **Hugo Extended (Go)**. Hugo's single-binary workflow, sub-50ms compile times, and explicit control over directory paths (`uglyURLs = false`) made it a much cleaner fit for Apache on disk.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Key Highlights
+* **Zero-bloat architecture:** Pure static HTML/CSS compiled from Markdown via Go templates (`baseof.html`, `list.html`, `single.html`) with zero database compute or Node dependencies.
+* **Asset pipeline:** Stylesheets are managed natively through Hugo's asset pipeline (`resources.Get`) to preserve the original Anchor CMS typography and bypass local OS MIME-type quirks.
+* **Subdomain isolation:** Custom Apache `.htaccess` rules allow the Hugo subdomain to run independently alongside the parent domain's PHP CMS without rewrite .
